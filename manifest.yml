@@ -1,0 +1,33 @@
+manifest_version: 2
+type: DCM_PROJECT
+default_target: 'DEV'
+
+targets:
+  DEV:
+    account_identifier: SNOWHOUSE
+    project_name: 'DCM_DEMO_DB.PROJECTS.RETAIL_PIPELINE_DEV'
+    project_owner: SYSADMIN
+    templating_config: 'DEV'
+  PROD:
+    account_identifier: SNOWHOUSE
+    project_name: 'DCM_DEMO_DB.PROJECTS.RETAIL_PIPELINE'
+    project_owner: SYSADMIN
+    templating_config: 'PROD'
+
+templating:
+  defaults:
+    env_suffix: '_DEV'
+    wh_size: 'XSMALL'
+    dt_lag: '1 hour'
+    retention_days: 7
+  configurations:
+    DEV:
+      env_suffix: '_DEV'
+      wh_size: 'XSMALL'
+      dt_lag: '1 hour'
+      retention_days: 7
+    PROD:
+      env_suffix: ''
+      wh_size: 'SMALL'
+      dt_lag: '30 minutes'
+      retention_days: 30
